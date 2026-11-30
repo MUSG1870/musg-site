@@ -278,6 +278,10 @@ function addPassengerRow() {
 function getPassengerPrice(category, membership, fixture) {
     if (!category || !membership || !fixture) return 0;
 
+   
+function getPassengerPrice(category, membership, fixture) {
+    if (!category || !membership || !fixture) return 0;
+
     const isJunior = category === "Junior U16";
     const isMember = membership === "MUSG Member";
 
@@ -290,8 +294,11 @@ function getPassengerPrice(category, membership, fixture) {
         }
 
         let price = isJunior ? 30 : 40;
+
         if (!isMember) price += 5;
+
         return price;
+    }
 
     return 0;
 }
@@ -460,10 +467,6 @@ coachCarousel.addEventListener("focusout", startCoachCarousel);
 showCoachImage(0);
 startCoachCarousel();
 </script>
-
-</body>
-</html>
-
 
 </body>
 </html>
