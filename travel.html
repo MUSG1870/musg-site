@@ -292,13 +292,6 @@ function getPassengerPrice(category, membership, fixture) {
         let price = isJunior ? 30 : 40;
         if (!isMember) price += 5;
         return price;
-    }
-
-    if (fixture.startsWith("Weston")) {
-        let price = isJunior ? 20 : 30;
-        if (!isMember) price += 5;
-        return price;
-    }
 
     return 0;
 }
@@ -395,10 +388,6 @@ addPassengerRow();
 /* MUSG Coach Image Carousel */
 
 const coachImages = [
-    {
-        src: "images/coachtoWSM.PNG",
-        alt: "Weston-super-Mare coach travel"
-    },
     {
         src: "images/coachtoTorquayBFdeal.PNG",
         alt: "Torquay coach travel promotion"
