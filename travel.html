@@ -56,7 +56,7 @@ All departures from York Road.
 </tr>
 <tr>
 <td>23rd February 2027</td>
-<td>Torquay United FC - TAKE ADVANTAGE OF BLACK FRIDAY DEAL - 23 - 30 November</td>
+<td>Torquay United FC - OFFRR TILL YEAR END</td>
 <td>£34</td>
 <td>£24</td>
 <td>13:15</td>
@@ -282,7 +282,7 @@ function getPassengerPrice(category, membership, fixture) {
 
     if (fixture.startsWith("Torquay")) {
         const today = new Date();
-        const deadline = new Date(2026, 11, 1, 23, 59, 59);
+        const deadline = new Date(2026, 12, 31, 23, 59, 59);
 
         if (today <= deadline) {
             return isJunior ? 24 : 34;
