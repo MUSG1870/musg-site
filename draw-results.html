@@ -142,7 +142,7 @@
 
 
 <h2>Half-Time Draw Results</h2>
-<table>
+<table class="collapsible-results">
 <tr>
 <th>Date</th>
 <th>Fixture</th>
@@ -272,7 +272,7 @@
 <div id="season-25-26" class="tab-content">
     
 <h2>Golden Goal</h2>
-<table class="collapsible-results">
+<table>
 <tr>
 <th>Date</th>
 <th>Fixture</th>
@@ -337,28 +337,55 @@ function showTab(tabId) {
 }
 </script>
   
+
 <script>
 document.querySelectorAll(".collapsible-results").forEach(table => {
-    const rows = table.querySelectorAll("tr");
+    const rows = Array.from(table.querySelectorAll("tr"));
     const button = table.nextElementSibling;
 
-    // Hide all results after the first five.
-    rows.forEach((row, index) => {
-        if (index > 5) {
-            row.hidden = true;
-        }
+    // Keep the heading row visible.
+    const headerRow = rows[0];
+    const resultRows = rows.slice(1);
+
+    // Identify the five most recent results using the date column.
+    const latestFive = [...resultRows]
+        .sort((a, b) => {
+            const dateA = a.cells[0].textContent.trim().split("/");
+            const dateB = b.cells[0].textContent.trim().split("/");
+
+            const valueA = new Date(
+                2000 + Number(dateA[2]),
+                Number(dateA[1]) - 1,
+                Number(dateA[0])
+            );
+
+            const valueB = new Date(
+                2000 + Number(dateB[2]),
+                Number(dateB[1]) - 1,
+                Number(dateB[0])
+            );
+
+            return valueB - valueA;
+        })
+        .slice(0, 5);
+
+    const latestSet = new Set(latestFive);
+
+    // Initially hide everything except the latest five.
+    resultRows.forEach(row => {
+        row.hidden = !latestSet.has(row);
     });
 
     button.addEventListener("click", () => {
-        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        const isExpanded =
+            button.getAttribute("aria-expanded") === "true";
 
-        rows.forEach((row, index) => {
-            if (index > 5) {
-                row.hidden = isExpanded;
-            }
+        resultRows.forEach(row => {
+            row.hidden = isExpanded && !latestSet.has(row);
         });
 
-        button.setAttribute("aria-expanded", !isExpanded);
+        button.setAttribute("aria-expanded", String(!isExpanded));
+
         button.textContent = isExpanded
             ? "Show all results"
             : "Show latest five";
