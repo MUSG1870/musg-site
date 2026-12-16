@@ -55,11 +55,11 @@ All departures from York Road.
 <th>Departure Time</th>
 </tr>
 <tr>
-<td>23rd February 2027</td>
-<td>Torquay United FC - OFFER TILL YEAR END</td>
+<td>16th January 2027</td>
+<td>Torquay United FC</td>
 <td>£34</td>
 <td>£24</td>
-<td>13:15</td>
+<td>08:00</td>
 </tr>
 </table>
 
@@ -152,7 +152,7 @@ To book yourself on a forthcoming coach, please get in touch using the below but
 <label for="fixture">Select Fixture*</label>
 <select id="fixture" name="Fixture" required>
 <option value="">Please select a fixture</option>
-<option value="Torquay United FC - 23 February 2027">Torquay United FC – Tuesday 23 February 2027</option>
+<option value="Torquay United FC - 16 January 2027">Torquay United FC – Saturday 16 January 2027</option>
 </select>
 </div>
 
@@ -280,19 +280,12 @@ function getPassengerPrice(category, membership, fixture) {
     const isJunior = category === "Junior U16";
     const isMember = membership === "MUSG Member";
 
-    if (fixture.startsWith("Torquay")) {
-        const today = new Date();
-        const deadline = new Date(2026, 11, 31, 23, 59, 59);
+    let price = isJunior ? 24 : 34;
 
-        if (today <= deadline) {
-            return isJunior ? 24 : 34;
-        }
+    if (!isMember) price += 5;
 
-        let price = isJunior ? 30 : 40;
-
-        if (!isMember) price += 5;
-
-        return price;
+    return price;
+}
     }
 
     return 0;
