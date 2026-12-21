@@ -289,7 +289,6 @@ function getPassengerPrice(category, membership, fixture) {
     const isJunior = category === "Junior U16";
     const isMember = membership === "MUSG Member";
 
-    let price = isJunior ? 12 : 15;
     let price = isJunior ? 24 : 34;
 
     if (!isMember) price += 5;
