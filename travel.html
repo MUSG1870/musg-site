@@ -159,7 +159,7 @@ To book yourself on a forthcoming coach, please get in touch using the below but
 <label for="fixture">Select Fixture*</label>
 <select id="fixture" name="Fixture" required>
 <option value="">Please select a fixture</option>
-<option value="Tonbridge Angels FC - 9 January 2027">Torquay United FC – Saturday 9 January 2027</option>
+<option value="Tonbridge Angels FC - 9 January 2027">Tonbridge Angels FC – Saturday 9 January 2027</option>
 <option value="Torquay United FC - 16 January 2027">Torquay United FC – Saturday 16 January 2027</option>
 </select>
 </div>
@@ -289,6 +289,7 @@ function getPassengerPrice(category, membership, fixture) {
     const isJunior = category === "Junior U16";
     const isMember = membership === "MUSG Member";
 
+    let price = isJunior ? 12 : 15;
     let price = isJunior ? 24 : 34;
 
     if (!isMember) price += 5;
