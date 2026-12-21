@@ -282,14 +282,21 @@ function addPassengerRow() {
     updateTotal();
 }
     
-
 function getPassengerPrice(category, membership, fixture) {
     if (!category || !membership || !fixture) return 0;
 
     const isJunior = category === "Junior U16";
     const isMember = membership === "MUSG Member";
 
-    let price = isJunior ? 24 : 34;
+    let price = 0;
+
+    if (fixture.startsWith("Tonbridge Angels FC")) {
+        price = isJunior ? 12 : 15;
+    } else if (fixture.startsWith("Torquay United FC")) {
+        price = isJunior ? 24 : 34;
+    } else {
+        return 0;
+    }
 
     if (!isMember) price += 5;
 
