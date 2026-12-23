@@ -38,8 +38,6 @@ img {
         flex-direction: column;
     }
 }
-
-
 /* HEADER */
 header {
     display: grid;
@@ -116,40 +114,6 @@ nav a:hover {
     color: #C62828;
 }
 /* MOBILE HEADER */
-@media (max-width: 768px) {
-    header {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        padding: 15px;
-    }
-
-    .logo {
-        justify-self: center;
-    }
-
-    .header-newsletter {
-        width: 100%;
-        max-width: 500px;
-        justify-self: center;
-    }
-
-    .header-newsletter h2 {
-        text-align: center;
-    }
-
-    .header-newsletter form {
-        flex-wrap: wrap;
-    }
-
-    .header-newsletter input {
-        flex: 1 1 30%;
-    }
-
-    nav {
-        grid-column: 1;
-        margin-top: 5px;
-    }
-}
 @media (max-width: 768px) {
     header {
         grid-template-columns: 1fr;
