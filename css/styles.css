@@ -38,38 +38,40 @@ img {
         flex-direction: column;
     }
 }
+
 /* HEADER */
 header {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 25px;
+    gap: 15px 25px;
     background: black;
     padding: 15px 25px;
-    flex-wrap: wrap;
 }
 
 .logo {
     height: 50px;
     width: auto;
-    flex-shrink: 0;
+    justify-self: start;
 }
 
 .header-newsletter {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
+    max-width: 650px;
+    justify-self: end;
 }
 
 .header-newsletter h2 {
     color: white;
     font-size: 15px;
     margin: 0 0 6px;
+    text-align: right;
 }
 
 .header-newsletter form {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 7px;
 }
 
@@ -95,10 +97,10 @@ header {
 }
 
 nav {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    width: 100%;
     margin-top: 5px;
 }
 
@@ -113,15 +115,26 @@ nav a:hover {
     color: #C62828;
 }
 
+/* MOBILE HEADER */
 @media (max-width: 768px) {
     header {
-        flex-direction: column;
-        gap: 12px;
+        grid-template-columns: 1fr;
+        justify-items: center;
         padding: 15px;
+    }
+
+    .logo {
+        justify-self: center;
     }
 
     .header-newsletter {
         width: 100%;
+        max-width: 500px;
+        justify-self: center;
+    }
+
+    .header-newsletter h2 {
+        text-align: center;
     }
 
     .header-newsletter form {
@@ -133,75 +146,7 @@ nav a:hover {
     }
 
     nav {
-        margin-top: 5px;
-    }
-}
-.header-newsletter form {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.header-newsletter input {
-    min-width: 0;
-    width: 100%;
-    flex: 1;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 13px;
-}
-
-.header-newsletter button {
-    background: #C62828;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 8px 12px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    margin-top: 5px;
-}
-
-nav a {
-    color: white;
-    margin: 5px 10px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #C62828;
-}
-
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-        padding: 15px;
-    }
-
-    .header-newsletter {
-        width: 100%;
-    }
-
-    .header-newsletter form {
-        flex-wrap: wrap;
-    }
-
-    .header-newsletter input {
-        flex: 1 1 30%;
-    }
-
-    nav {
+        grid-column: 1;
         margin-top: 5px;
     }
 }
