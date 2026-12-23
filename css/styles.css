@@ -739,3 +739,63 @@ footer {
     background: #C62828;
     border-color: white;
 }
+
+/* MUSG Newsletter Banner */
+
+.newsletter-banner {
+    background: #171717;
+    color: #fff;
+    padding: 24px 20px;
+    text-align: center;
+    border-bottom: 4px solid #c62828;
+}
+
+.newsletter-banner h2 {
+    color: #fff;
+    margin: 0 0 8px;
+}
+
+.newsletter-banner p {
+    margin: 0 auto 18px;
+    max-width: 650px;
+    color: #eee;
+}
+
+.newsletter-banner form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.newsletter-banner input {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.newsletter-banner button {
+    flex: 0 0 auto;
+    min-width: 130px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .newsletter-banner {
+        padding: 22px 16px;
+    }
+
+    .newsletter-banner form {
+        flex-direction: column;
+    }
+
+    .newsletter-banner input,
+    .newsletter-banner button {
+        width: 100%;
+    }
+}
