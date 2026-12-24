@@ -29,7 +29,7 @@ img {
     border-radius: 5px;
 }
 /* MOBILE */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .news-slide img {
         height: auto;
     }
